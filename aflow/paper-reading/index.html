@@ -1,0 +1,2340 @@
+
+<!doctype html>
+<html lang="zh" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="多智能体 / Agent 论文与开源仓库的阅读笔记（ARG-Designer、MASkills、CodeR、mini-swe-agent、AFlow）">
+      
+      
+      
+      
+        <link rel="prev" href="../">
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.0">
+    
+    
+      
+        <title>论文阅读笔记 - Agent 论文与源码学习笔记</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#论文阅读笔记aflow" class="md-skip">
+          跳转至
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="页眉">
+    <a href="../.." title="Agent 论文与源码学习笔记" class="md-header__button md-logo" aria-label="Agent 论文与源码学习笔记" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Agent 论文与源码学习笔记
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              论文阅读笔记
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="搜索" placeholder="搜索" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="查找">
+        
+        <button type="reset" class="md-search__icon md-icon" title="清空当前内容" aria-label="清空当前内容" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            正在初始化搜索引擎
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="导航栏" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Agent 论文与源码学习笔记" class="md-nav__button md-logo" aria-label="Agent 论文与源码学习笔记" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Agent 论文与源码学习笔记
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    首页
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ARG-Designer
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    ARG-Designer
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../arg-designer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    概览
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../arg-designer/paper-reading/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    论文阅读笔记
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../arg-designer/learning-outline/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    学习大纲
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MASkills
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    MASkills
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../maskills/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    概览
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../maskills/paper-reading/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    论文阅读笔记
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CodeR
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    CodeR
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../coder/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    概览
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    mini-swe-agent
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    mini-swe-agent
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../mini-swe-agent/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    概览
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../mini-swe-agent/mini_swe_agent_study_notes_lecture1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第一讲 宏观架构与控制流
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../mini-swe-agent/mini_swe_agent_study_notes_lecture2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第二讲 交互状态机与 HITL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../mini-swe-agent/mini_swe_agent_study_notes_lecture3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第三讲 沙箱环境与安全流控
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../mini-swe-agent/mini_swe_agent_study_notes_lecture4/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第四讲 装饰器与 Tenacity 重试
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../mini-swe-agent/mini_swe_agent_study_notes_lecture5/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第五讲 日志与轨迹序列化
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../mini-swe-agent/mini_swe_agent_study_notes_lecture6/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第六讲 命令行配置体系
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../mini-swe-agent/mini_swe_agent_study_notes_lecture7/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第七讲 打包规范与沙箱部署
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../mini-swe-agent/how_to_derive_agents_md_playbook/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    番外 AGENTS.md 五步逆向讨论法
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AFlow
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    AFlow
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    概览
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    论文阅读笔记
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    论文阅读笔记
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#0-一页纸看懂" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0. 一页纸看懂
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-要解决的问题" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. 要解决的问题
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-搜索空间workflow-写成代码" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. 搜索空间：workflow 写成代码
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-图-3-左栏节点算子代码边" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. 图 3 左栏：节点、算子、代码边
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. 图 3 左栏：节点、算子、代码边">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-节点里什么能动" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1 节点里什么能动
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-算子是什么为什么要有" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2 算子是什么，为什么要有
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33-边就是-__call__-里的控制流" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.3 边就是 __call__ 里的控制流
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-图-3-中栏一次搜索循环" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. 图 3 中栏：一次搜索循环
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. 图 3 中栏：一次搜索循环">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-先分清树上的节点" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1 先分清树上的节点
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-四步加上怎么停" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2 四步，加上怎么停
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43-和教科书里的-mcts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3 和教科书里的 MCTS
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#44-图-6gsm8k-上一条走到最好的路径" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.4 图 6：GSM8K 上一条走到最好的路径
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-自动发生在哪人还固定什么" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. 自动发生在哪，人还固定什么
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-图-3-右栏搜出来的-workflow-长什么样" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. 图 3 右栏：搜出来的 workflow 长什么样
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-实验怎么设的" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. 实验怎么设的
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. 实验怎么设的">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#71-数据指标谁在优化谁在执行" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.1 数据、指标、谁在优化、谁在执行
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#72-table-1六个基准执行器都是-gpt-4o-mini" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.2 Table 1：六个基准，执行器都是 GPT-4o-mini
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#73-table-2workflow-换一个执行模型还管不管用" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.3 Table 2：workflow 换一个执行模型还管不管用
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#74-图-4测试集上的性能和美元成本" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.4 图 4：测试集上的性能和美元成本
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-消融没有算子也能搜" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. 消融：没有算子也能搜
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-值得记住的点以及局限" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. 值得记住的点，以及局限
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-论文-vs-当前仓库" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. 论文 vs 当前仓库
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-和我关心的问题怎么对上" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. 和我关心的问题怎么对上
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#0-一页纸看懂" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0. 一页纸看懂
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-要解决的问题" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. 要解决的问题
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-搜索空间workflow-写成代码" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. 搜索空间：workflow 写成代码
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-图-3-左栏节点算子代码边" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. 图 3 左栏：节点、算子、代码边
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. 图 3 左栏：节点、算子、代码边">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-节点里什么能动" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1 节点里什么能动
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-算子是什么为什么要有" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2 算子是什么，为什么要有
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33-边就是-__call__-里的控制流" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.3 边就是 __call__ 里的控制流
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-图-3-中栏一次搜索循环" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. 图 3 中栏：一次搜索循环
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. 图 3 中栏：一次搜索循环">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-先分清树上的节点" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1 先分清树上的节点
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-四步加上怎么停" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2 四步，加上怎么停
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43-和教科书里的-mcts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3 和教科书里的 MCTS
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#44-图-6gsm8k-上一条走到最好的路径" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.4 图 6：GSM8K 上一条走到最好的路径
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-自动发生在哪人还固定什么" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. 自动发生在哪，人还固定什么
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-图-3-右栏搜出来的-workflow-长什么样" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. 图 3 右栏：搜出来的 workflow 长什么样
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-实验怎么设的" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. 实验怎么设的
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. 实验怎么设的">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#71-数据指标谁在优化谁在执行" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.1 数据、指标、谁在优化、谁在执行
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#72-table-1六个基准执行器都是-gpt-4o-mini" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.2 Table 1：六个基准，执行器都是 GPT-4o-mini
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#73-table-2workflow-换一个执行模型还管不管用" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.3 Table 2：workflow 换一个执行模型还管不管用
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#74-图-4测试集上的性能和美元成本" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.4 图 4：测试集上的性能和美元成本
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-消融没有算子也能搜" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. 消融：没有算子也能搜
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-值得记住的点以及局限" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. 值得记住的点，以及局限
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-论文-vs-当前仓库" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. 论文 vs 当前仓库
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-和我关心的问题怎么对上" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. 和我关心的问题怎么对上
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="论文阅读笔记aflow">论文阅读笔记：AFlow<a class="headerlink" href="#论文阅读笔记aflow" title="Permanent link">&para;</a></h1>
+<blockquote>
+<p><strong>论文</strong>：<em>AFlow: Automating Agentic Workflow Generation</em>
+<strong>作者</strong>：Jiayi Zhang、Jinyu Xiang（共同一作）等；通讯作者 Yuyu Luo、Chenglin Wu（ICLR 2025 Oral）
+<strong>单位</strong>：DeepWisdom，HKUST(GZ) / HKUST，中国人民大学，南京大学，复旦大学，KAUST，Université de Montréal &amp; Mila
+<strong>链接</strong>：<a href="https://arxiv.org/abs/2410.10762">arXiv:2410.10762</a> · <a href="https://github.com/FoundationAgents/AFlow">代码</a>（MIT）
+<strong>配图</strong>：下文图片均截取自原论文，版权属原作者。</p>
+<p>本笔记按读的时候提的问题来组织。数字都核对过论文正文、表和附录；公式里的 <span class="arithmatex">\(\lambda\)</span>、<span class="arithmatex">\(\alpha\)</span> 用正文式 (3) 的数值。标"（代码核对）"的地方，是我读了仓库 <code>main</code> 上对应文件之后的判断，没有实际跑过搜索。</p>
+</blockquote>
+<hr />
+<h2 id="0-一页纸看懂">0. 一页纸看懂<a class="headerlink" href="#0-一页纸看懂" title="Permanent link">&para;</a></h2>
+<p><strong>一句话</strong>：把 workflow 写成代码（节点是一次 LLM 调用，边是连接这些调用的代码），用一种 MCTS 变体加上真实执行的反馈，自动改这段代码和里面的 prompt。</p>
+<p>六个基准上，执行器都是 GPT-4o-mini 时，AFlow 平均 <strong>80.3</strong>。最强的手工基线 CoT-SC 是 <strong>76.0</strong>。论文说的 5.7%，就是相对这个 76.0 的提升：<span class="arithmatex">\((80.3-76.0)/76.0\approx 5.7\%\)</span>。绝对差距是 4.3 个点。相对唯一放进主表的自动方法 ADAS（67.2），论文写的是 19.5%：<span class="arithmatex">\((80.3-67.2)/67.2\approx 19.5\%\)</span>。</p>
+<p>成本那句摘要要单独看附录 D：HumanEval 上，用 DeepSeek-V2.5 <strong>执行</strong>「搜索时执行器是 GPT-4o-mini」搜出的 workflow，pass@1 为 0.9390，测试集花费 $0.0291；GPT-4o 的 IO 是 0.9389、$0.6371。论文写前者是后者成本的 <strong>4.55%</strong>。这个美元数是测试集上的推理花费，不含搜索本身的花费。</p>
+<p>读之前先把三个词分开，后面每节都用得上：</p>
+<table>
+<thead>
+<tr>
+<th>词</th>
+<th>在这篇论文里指什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Node</td>
+<td>一次 LLM 调用。参数是模型 <span class="arithmatex">\(M\)</span>、prompt <span class="arithmatex">\(P\)</span>、温度 <span class="arithmatex">\(\tau\)</span>、输出格式 <span class="arithmatex">\(F\)</span></td>
+</tr>
+<tr>
+<td>Operator</td>
+<td>人预先写好的一小段「节点 + 边」组合，比如 Ensemble、Review &amp; Revise。用来缩小搜索空间</td>
+</tr>
+<tr>
+<td>树节点</td>
+<td>MCTS 树上的一个节点。它是<strong>一整套</strong> workflow（代码、<code>prompt_custom</code>、分数、修改经验），不是上面那个 Node</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="1-要解决的问题">1. 要解决的问题<a class="headerlink" href="#1-要解决的问题" title="Permanent link">&para;</a></h2>
+<p>手工搭的链（CoT、Self-Refine、Ensemble）换一个任务就要重做。论文把已有的自动方法分成三档，并指出各自停在哪里：</p>
+<ul>
+<li><strong>只优化 prompt</strong>（DSPy 这类）：workflow 骨架仍要人先搭好。</li>
+<li><strong>用图表示 workflow</strong>（GPTSwarm）：基本的 DAG 不容易写出条件分支和循环。</li>
+<li><strong>用代码表示、但经验是一条线性历史</strong>（ADAS）：搜索空间够大，可是每轮把过去的 workflow 都堆进 prompt，信息越堆越糊，有限轮数里搜不出有效结构。</li>
+</ul>
+<p>AFlow 沿用代码表示，改的是搜索方式：用树把「哪次修改有用、哪次失败」留在对应的父 workflow 上，而不是揉成一条越来越长的历史。</p>
+<p>论文自己也把范围说死了：这篇文章做的是<strong>有数值评价函数的推理任务</strong>。开放式任务只在附录 F 里讨论，用 LLM-as-judge 把没有标准答案的输出打成分数，主实验没有这一档。</p>
+<hr />
+<h2 id="2-搜索空间workflow-写成代码">2. 搜索空间：workflow 写成代码<a class="headerlink" href="#2-搜索空间workflow-写成代码" title="Permanent link">&para;</a></h2>
+<p>一个 agentic workflow 是一串 LLM 调用节点，边规定执行顺序。论文先把「所有可能的 workflow」写成</p>
+<div class="arithmatex">\[
+\mathcal{S}=\{(\mathcal{N},E)\mid E\in\mathcal{E}\}
+\]</div>
+<div class="arithmatex">\[
+\mathcal{N}=\{N(M,\tau,P,F)\mid M\in\mathcal{M},\;\tau\in[0,1],\;P\in\mathcal{P},\;F\in\mathcal{F}\}
+\]</div>
+<p>优化问题是：搜索算法 <span class="arithmatex">\(\mathcal{A}\)</span> 在 <span class="arithmatex">\(\mathcal{S}\)</span> 里找一个 workflow，使任务 <span class="arithmatex">\(T\)</span> 上的评价函数 <span class="arithmatex">\(G\)</span> 最大。</p>
+<div class="arithmatex">\[
+W=\mathcal{A}(\mathcal{S},G,T),\qquad W^{*}=\arg\max_{W\in\mathcal{S}}G(W,T)
+\]</div>
+<p>边可以是图、神经网络或代码。论文选代码，因为 <code>if</code>、循环这些写法本来就能表达分支和重复，不必再给 DAG 打补丁。</p>
+<p>实际搜索时，模型 <span class="arithmatex">\(M\)</span>、温度 <span class="arithmatex">\(\tau\)</span>、输出格式 <span class="arithmatex">\(F\)</span> <strong>固定</strong>。还在动的是各节点的 prompt，以及用代码写的边。算子集合 <span class="arithmatex">\(\mathcal{O}\)</span> 是预先给定的积木。正文把这个缩小后的空间写成式 (1)(2)：</p>
+<div class="arithmatex">\[
+\mathcal{S}_{\mathrm{AFlow}}=\{(P_1,\ldots,P_n,E,O_1,\ldots,O_n)\mid P_i\in\mathcal{P},\;E\in\mathcal{E},\;O_i\in\mathcal{O}\}
+\]</div>
+<div class="arithmatex">\[
+W^{*}=\mathrm{AFlow}(\mathcal{S}_{\mathrm{AFlow}},G,T)
+\]</div>
+<blockquote>
+<p><strong>我的理解</strong>：公式里的「搜索」搜的是 prompt 文本和一段 Python，不是神经网络的权重。评价 <span class="arithmatex">\(G\)</span> 来自把这段 Python 真正跑在验证题上，不是一个可微的损失。</p>
+</blockquote>
+<hr />
+<h2 id="3-图-3-左栏节点算子代码边">3. 图 3 左栏：节点、算子、代码边<a class="headerlink" href="#3-图-3-左栏节点算子代码边" title="Permanent link">&para;</a></h2>
+<p><img alt="图3：搜索空间、MCTS 循环、搜出的 workflow" src="../assets/fig3-framework.png" /></p>
+<p><em>（原论文 Figure 3）左：搜索空间，只放开 prompt，边用代码表示，算子是给定的。中：软混合概率选择、LLM 扩展、执行评估、经验回传，直到轮数用完或不再提升。右：数学、问答、代码三类任务上搜出的 workflow 示意。</em></p>
+<h3 id="31-节点里什么能动">3.1 节点里什么能动<a class="headerlink" href="#31-节点里什么能动" title="Permanent link">&para;</a></h3>
+<p>左上角把参数分成两块：</p>
+<ul>
+<li><strong>固定</strong>：模型、温度、输出格式（xml / json / markdown / raw）。格式这一项论文注明受 Tam et al. (2024) 启发。</li>
+<li><strong>可变</strong>：prompt。图里的例子就是一段 "Think step by step..." 加 <code>Question: {question}</code>。</li>
+</ul>
+<p>空白模板 <span class="arithmatex">\(W_0\)</span> 只提供调用节点和算子的框架。附录 A.3 的 <code>Workflow.__call__</code> 直接 <code>raise NotImplementedError</code>，优化器要填的就是这个函数。</p>
+<h3 id="32-算子是什么为什么要有">3.2 算子是什么，为什么要有<a class="headerlink" href="#32-算子是什么为什么要有" title="Permanent link">&para;</a></h3>
+<p>算子是人从已有文献里抽出来的常用操作，收成统一接口。正文第 3.2 节列了七个：</p>
+<table>
+<thead>
+<tr>
+<th>算子</th>
+<th>做什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Generate</td>
+<td>基本生成。附录里分成 ContextualGenerate（带上已有思考）和 CodeGenerate</td>
+</tr>
+<tr>
+<td>Format</td>
+<td>把已有解答收成要求的格式</td>
+</tr>
+<tr>
+<td>Review &amp; Revise</td>
+<td>先评审再改，对应 Self-Refine 那类循环</td>
+</tr>
+<tr>
+<td>Ensemble</td>
+<td>多份解答里选出一份。附录的实现是让 LLM 回一个字母，再映射回原文</td>
+</tr>
+<tr>
+<td>Test</td>
+<td>跑公开测试。MBPP 没有公开测试时，按 Zhong et al. (2024a) 用每题的第一个测试</td>
+</tr>
+<tr>
+<td>Programmer</td>
+<td>写 Python 并执行。附录里单次执行超时 180 秒，最多试 3 次</td>
+</tr>
+<tr>
+<td>Custom</td>
+<td>默认的基本节点。没有专用算子时，就用它现造一个节点</td>
+</tr>
+</tbody>
+</table>
+<p>目的写在论文里：代码空间近乎无限，少量人工先验用来提高搜索效率。算子集合可以再加。即使一个预定义算子都不用、只留 Custom，AFlow 仍然能搭节点。这件事的实验在第 8 节。</p>
+<h3 id="33-边就是-__call__-里的控制流">3.3 边就是 <code>__call__</code> 里的控制流<a class="headerlink" href="#33-边就是-__call__-里的控制流" title="Permanent link">&para;</a></h3>
+<p>左下角那段代码是边的意思：<code>generate</code> 之后再 <code>custom</code>，然后 <code>if response == 'False'</code> 走失败分支，否则返回。传统图里「一个节点两条出边」在这里不成立，分支就是 Python 的 <code>if</code> / <code>for</code>。附录 A.5 把这句话写明了。</p>
+<p>优化 prompt（附录 A.1）还限制了图的复杂度不超过 10，并要求一次回复里给出<strong>这一处</strong>修改。</p>
+<hr />
+<h2 id="4-图-3-中栏一次搜索循环">4. 图 3 中栏：一次搜索循环<a class="headerlink" href="#4-图-3-中栏一次搜索循环" title="Permanent link">&para;</a></h2>
+<p>中栏四个箭头围着 Global Performance 转。颜色图例：灰是候选 workflow，黄是本轮选中的，橙是新扩展出来的子节点。</p>
+<h3 id="41-先分清树上的节点">4.1 先分清树上的节点<a class="headerlink" href="#41-先分清树上的节点" title="Permanent link">&para;</a></h3>
+<blockquote>
+<p><strong>Q：图左边的 Node 和图中间树上的方块是同一个东西吗？</strong></p>
+<p><strong>A：两样东西。</strong> 左边的 Node 是 workflow <strong>内部</strong>的一次 LLM 调用。中间每一方块是搜索树上的一整个 workflow。树的根是空白模板 <span class="arithmatex">\(W_0\)</span>。树上的一条边是一次修改：加一个算子，或改一处 prompt。子节点带着自己的代码、prompt、分数，以及「这次改动相对父节点是变好还是变差」。</p>
+</blockquote>
+<p>论文强调这种粒度是为了复用经验：再次选到同一个 workflow 时，把曾经在它上面成功和失败的修改原样拿回来，而不是只记得一个平均分。</p>
+<h3 id="42-四步加上怎么停">4.2 四步，加上怎么停<a class="headerlink" href="#42-四步加上怎么停" title="Permanent link">&para;</a></h3>
+<p>附录 A.6 把轮数和早停写死了：<span class="arithmatex">\(N=20\)</span>，top-<span class="arithmatex">\(k\)</span> 的 <span class="arithmatex">\(k=3\)</span>，连续轮数 <span class="arithmatex">\(n=5\)</span>。数据在搜索开始前按 20% / 80% 划成验证集和测试集，随机种子 42。空白模板先在验证集上跑 5 次，再留下分数方差高的题，作为之后真正使用的验证集。论文没有给出这批题最后剩多少道。</p>
+<pre class="mermaid"><code>flowchart TD
+    INIT["初始化&lt;br/&gt;W0 空白模板；数据 1:4，seed 42&lt;br/&gt;空白模板跑 5 次，留下高方差题"] --&gt; SEL
+    SEL["Selection&lt;br/&gt;软混合概率，从 top-k 里抽父 workflow"] --&gt; EXP
+    EXP["Expansion&lt;br/&gt;优化器 LLM 只改一处&lt;br/&gt;输出 modification、graph、prompt"] --&gt; EVA
+    EVA["Evaluation&lt;br/&gt;在验证集上执行 5 次&lt;br/&gt;记均值和标准差"] --&gt; BACK
+    BACK["Backpropagation&lt;br/&gt;写回分数、这次改动、相对父节点是否变好"] --&gt; STOP
+    STOP{"停止？"}
+    STOP --&gt;|"未满 20 轮，且 top-k 仍在变"| SEL
+    STOP --&gt;|"满 20 轮，或 top-k 连续 5 轮没有提升"| OUT["返回搜索过程中最好的 W*"]</code></pre>
+<p><strong>Selection。</strong> 从 top-<span class="arithmatex">\(k\)</span> 个 workflow（以及初始 workflow，见下面的公式说明）里抽样。分布是均匀分布和按分数的 softmax 的混合，正文式 (3)：</p>
+<div class="arithmatex">\[
+P_{\mathrm{mixed}}(i)=\lambda\cdot\frac{1}{n}+(1-\lambda)\cdot\frac{\exp\!\big(\alpha\cdot(s_i-s_{\max})\big)}{\sum_{j=1}^{n}\exp\!\big(\alpha\cdot(s_j-s_{\max})\big)}
+\]</div>
+<p><span class="arithmatex">\(n\)</span> 是参与抽样的 workflow 个数，<span class="arithmatex">\(s_i\)</span> 是第 <span class="arithmatex">\(i\)</span> 个的分数，<span class="arithmatex">\(s_{\max}\)</span> 是其中的最高分。正文写 <span class="arithmatex">\(\alpha=0.4\)</span> 控制分数的影响力，<span class="arithmatex">\(\lambda=0.2\)</span> 控制探索和利用的比例。把初始 workflow 放进候选，是为了任何一轮都还能从空白模板长出新分支，避免只在已经高分的树上打转。</p>
+<p><strong>Expansion。</strong> 优化器是 Claude-3.5-sonnet。它拿到的上下文包括：选中 workflow 的代码和 prompt、它的分数、挂在这个节点上的历史修改（哪些变好、哪些失败）、算子说明，以及执行日志。日志那句 prompt 是："Below are the logs of some results ... that performed well but encountered errors"。输出三个字段：<code>&lt;modification&gt;</code>、<code>&lt;graph&gt;</code>、<code>&lt;prompt&gt;</code>。系统负责写盘、再跑。一次只改一处：要么加一个算子，要么改一处 prompt。</p>
+<p><strong>Evaluation。</strong> 有标准答案的任务直接执行。每个新 workflow 在验证集上跑 5 次，用均值和标准差，避免一次采样的运气主导下一轮。</p>
+<p><strong>Backpropagation。</strong> 记三件事：这个 workflow 的分数、优化器相对父节点改了什么、这次修改是否优于父节点。经验回传到父节点；分数同时进入全局记录，供以后的 Selection 使用。</p>
+<p><strong>停止。</strong> 正文：top-<span class="arithmatex">\(k\)</span> 的平均分连续 <span class="arithmatex">\(n\)</span> 轮没有提升，或者总轮数达到 <span class="arithmatex">\(N\)</span>。附录算法的注释写成「top-<span class="arithmatex">\(k\)</span> 个 workflow 连续 <span class="arithmatex">\(n\)</span> 轮保持不变」。两处用词不完全一样，数值都是 <span class="arithmatex">\(k=3\)</span>、<span class="arithmatex">\(n=5\)</span>、<span class="arithmatex">\(N=20\)</span>。</p>
+<h3 id="43-和教科书里的-mcts">4.3 和教科书里的 MCTS<a class="headerlink" href="#43-和教科书里的-mcts" title="Permanent link">&para;</a></h3>
+<p>这篇的搜索用了 MCTS 的外壳：选择、扩展、评估、回传，树上每个节点是一个状态。和常见的 UCT 版 MCTS 相比，实现上是另一套规则：</p>
+<ul>
+<li>选择用式 (3) 的软混合概率，没有 UCT，也没有访问次数。</li>
+<li>没有随机 rollout。评估就是把 workflow 在验证集上真的跑完。</li>
+<li>回传的不只是一个标量。父节点留下的是「哪次修改成功、哪次失败」的文字经验，下一轮扩展时写进优化器的 prompt。</li>
+</ul>
+<p>附录 A.6 的伪代码里，<span class="arithmatex">\(\lambda\)</span> 和 <span class="arithmatex">\(\alpha\)</span> 写成了 <span class="arithmatex">\(\lambda\leftarrow 0.4\)</span>、<span class="arithmatex">\(\alpha\leftarrow 0.2\)</span>，和正文式 (3) 对调了。本笔记叙述方法时用正文的 <span class="arithmatex">\(\lambda=0.2\)</span>、<span class="arithmatex">\(\alpha=0.4\)</span>。和仓库默认值的差别放在第 10 节。</p>
+<h3 id="44-图-6gsm8k-上一条走到最好的路径">4.4 图 6：GSM8K 上一条走到最好的路径<a class="headerlink" href="#44-图-6gsm8k-上一条走到最好的路径" title="Permanent link">&para;</a></h3>
+<p><img alt="图6：GSM8K 上的树状迭代" src="../assets/fig6-tree-path.png" /></p>
+<p><em>（原论文 Figure 6）黄节点是从第 1 轮走到最好 workflow 的路径，白节点是路径之外的轮次。左右两块 prompt 里，论文用紫色标出这一步改动的正文；截图里对应的是左右提示块中后加的那几句。</em></p>
+<p>图上印出的分数，沿最优路径是：</p>
+<table>
+<thead>
+<tr>
+<th>轮次</th>
+<th>图上的分数</th>
+<th>这一步改了什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>0.8591</td>
+<td>空白模板，只有一个没有 prompt 的节点</td>
+</tr>
+<tr>
+<td>2</td>
+<td>0.8872</td>
+<td>加上 ScEnsemble</td>
+</tr>
+<tr>
+<td>3</td>
+<td>0.9160</td>
+<td>加上 Programmer，用它做一步检查</td>
+</tr>
+<tr>
+<td>8</td>
+<td>0.9333</td>
+<td>改格式用的 custom prompt：最终答案只留一个数</td>
+</tr>
+<tr>
+<td>10</td>
+<td>0.9352</td>
+<td>改推理用的 custom prompt：逐步检查，并把答案代回原题</td>
+</tr>
+</tbody>
+</table>
+<p>第 2、3 轮是加算子，第 8、10 轮是改 prompt，和正文「一次只改一处」一致。失败分支留在树上。正文举了两处：第 5 轮加了一个 custom review，直接改掉前面复杂流程给出的答案、没有额外推理，准确率下降；第 14 轮改写题面时过度盯住 "discount"，准确率也下降。这些白节点的分数图上没有印出来，这里就不补。</p>
+<p>树的用处在这个例子里很具体：第 10 轮的 prompt 修改长在第 8 轮已经改好格式的那条枝上，同时第 5、14 轮的失败还在，后面的优化器可以避开。</p>
+<hr />
+<h2 id="5-自动发生在哪人还固定什么">5. 自动发生在哪，人还固定什么<a class="headerlink" href="#5-自动发生在哪人还固定什么" title="Permanent link">&para;</a></h2>
+<p>自动的是循环里的 <strong>Expansion</strong> 和 <strong>Evaluation</strong>：优化器写出下一版代码和 prompt，执行器在验证集上打分，经验写回去，再选下一个父节点。人不再逐轮改 workflow。</p>
+<p>搜索开始之前，人仍然定下这些东西：</p>
+<table>
+<thead>
+<tr>
+<th>人固定的</th>
+<th>论文里的取值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>空白模板 <span class="arithmatex">\(W_0\)</span></td>
+<td>只留一个待填的 <code>__call__</code></td>
+</tr>
+<tr>
+<td>算子集合 <span class="arithmatex">\(\mathcal{O}\)</span></td>
+<td>第 3.2 节那一组；具体任务可以删减</td>
+</tr>
+<tr>
+<td>评价函数 <span class="arithmatex">\(G\)</span></td>
+<td>各基准自己的 F1、pass@1、solve rate</td>
+</tr>
+<tr>
+<td>数据划分</td>
+<td>1:4，种子 42，再按空白模板的分数方差筛验证题</td>
+</tr>
+<tr>
+<td>优化器 / 执行器</td>
+<td>优化器 Claude-3.5-sonnet；执行器按实验指定</td>
+</tr>
+<tr>
+<td>轮数和早停</td>
+<td><span class="arithmatex">\(N=20\)</span>，<span class="arithmatex">\(k=3\)</span>，<span class="arithmatex">\(n=5\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>所以「自动化」指的是：模板、算子、指标、划分给定之后，workflow 的代码和 prompt 由搜索写出来。产出是一个静态 workflow，部署时按这段代码执行，不再在解题过程中改拓扑。</p>
+<hr />
+<h2 id="6-图-3-右栏搜出来的-workflow-长什么样">6. 图 3 右栏：搜出来的 workflow 长什么样<a class="headerlink" href="#6-图-3-右栏搜出来的-workflow-长什么样" title="Permanent link">&para;</a></h2>
+<p>右栏是三类任务的示意图，不是唯一答案。附录 B 给了搜到的具体代码，结构都对得上这张图：</p>
+<ul>
+<li><strong>数学</strong>：Programmer 写代码求解，Custom 负责把答案写细、写全，再 ScEnsemble。MATH 的最优 workflow 还会把最终答案收进 <code>\boxed{}</code>。GSM8K 上主实验的最优代码见图 5(B)：Custom 生成 5 份解答，ScEnsemble 选一份，Programmer 做验证，验证有输出就用验证结果，否则退回 ensemble 的结果。</li>
+<li><strong>问答</strong>：多路生成，Fact Check / Ensemble，再 Format。HotpotQA 的最优 workflow 是 AnswerGenerate 三次、ScEnsemble、然后用一段「不要写 The answer is」的 prompt 把答案收短。论文把这归到执行反馈：F1 会惩罚多余的词，优化器从日志里学到该改格式。</li>
+<li><strong>代码</strong>：多次 CodeGenerate，Ensemble，Test，失败则 Fix Code。MBPP 上搜到的结构和人工设计的「生成测试、执行、再修」相近（附录 B 对到 Ridnik et al. 2024）。MBPP 的最优 workflow 在第 14 轮出现：3 次 <code>custom_code_generate</code>，ScEnsemble，Test，失败再用 FIX_CODE_PROMPT。</li>
+</ul>
+<hr />
+<h2 id="7-实验怎么设的">7. 实验怎么设的<a class="headerlink" href="#7-实验怎么设的" title="Permanent link">&para;</a></h2>
+<h3 id="71-数据指标谁在优化谁在执行">7.1 数据、指标、谁在优化、谁在执行<a class="headerlink" href="#71-数据指标谁在优化谁在执行" title="Permanent link">&para;</a></h3>
+<p>优化器和执行器是两个模型。优化器一律是 Claude-3.5-sonnet。执行器按实验换成 DeepSeek-V2.5、GPT-4o-mini-0718、Claude-3.5-sonnet-0620 或 GPT-4o-0513，都走 API。温度：DeepSeek-V2.5 为 1，其余为 0。</p>
+<p>数据按已有 workflow 优化工作的习惯做 1:4 划分：</p>
+<table>
+<thead>
+<tr>
+<th>数据集</th>
+<th>用多少数据</th>
+<th>指标</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GSM8K、HumanEval、MBPP</td>
+<td>全量，再 1:4</td>
+<td>GSM8K：solve rate；两道代码题：pass@1</td>
+</tr>
+<tr>
+<td>HotpotQA、DROP</td>
+<td>各随机抽 1000 条，再 1:4</td>
+<td>F1</td>
+</tr>
+<tr>
+<td>MATH</td>
+<td>难度 level 5 的四类共 617 题：Combinatorics &amp; Probability、Number Theory、Pre-algebra、Pre-calculus</td>
+<td>solve rate</td>
+</tr>
+</tbody>
+</table>
+<p>Table 1 的执行器是 GPT-4o-mini，在划出的测试集上测 3 次取平均。AFlow 搜索 20 轮。ADAS 的优化器也是 Claude-3.5-sonnet，执行器 GPT-4o-mini，搜索 30 轮。</p>
+<p>手工基线：IO（直接调用）、CoT、CoT-SC（5 个答案；表头写作 5-shot）、MedPrompt（3 个答案、5 票）、MultiPersona、Self-Refine（最多 3 轮）。自动基线只有 ADAS。</p>
+<h3 id="72-table-1六个基准执行器都是-gpt-4o-mini">7.2 Table 1：六个基准，执行器都是 GPT-4o-mini<a class="headerlink" href="#72-table-1六个基准执行器都是-gpt-4o-mini" title="Permanent link">&para;</a></h3>
+<p><img alt="图1：六个基准上的性能" src="../assets/fig1-performance.png" /></p>
+<p><em>（原论文 Figure 1）黄柱是 AFlow。纵轴从 30 起。MATH 上各方法都明显更低，AFlow 的 56.2 仍是该组最高。</em></p>
+<p>下表数字转录自论文 Table 1。</p>
+<table>
+<thead>
+<tr>
+<th>方法</th>
+<th>HotpotQA</th>
+<th>DROP</th>
+<th>HumanEval</th>
+<th>MBPP</th>
+<th>GSM8K</th>
+<th>MATH</th>
+<th>平均</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>IO (GPT-4o-mini)</td>
+<td>68.1</td>
+<td>68.3</td>
+<td>87.0</td>
+<td>71.8</td>
+<td>92.7</td>
+<td>48.6</td>
+<td>72.8</td>
+</tr>
+<tr>
+<td>CoT</td>
+<td>67.9</td>
+<td>78.5</td>
+<td>88.6</td>
+<td>71.8</td>
+<td>92.4</td>
+<td>48.8</td>
+<td>74.7</td>
+</tr>
+<tr>
+<td>CoT-SC (5-shot)</td>
+<td>68.9</td>
+<td>78.8</td>
+<td>91.6</td>
+<td>73.6</td>
+<td>92.7</td>
+<td>50.4</td>
+<td>76.0</td>
+</tr>
+<tr>
+<td>MedPrompt</td>
+<td>68.3</td>
+<td>78.0</td>
+<td>91.6</td>
+<td>73.6</td>
+<td>90.0</td>
+<td>50.0</td>
+<td>75.3</td>
+</tr>
+<tr>
+<td>MultiPersona</td>
+<td>69.2</td>
+<td>74.4</td>
+<td>89.3</td>
+<td>73.6</td>
+<td>92.8</td>
+<td>50.8</td>
+<td>75.1</td>
+</tr>
+<tr>
+<td>Self-Refine</td>
+<td>60.8</td>
+<td>70.2</td>
+<td>87.8</td>
+<td>69.8</td>
+<td>89.6</td>
+<td>46.1</td>
+<td>70.7</td>
+</tr>
+<tr>
+<td>ADAS</td>
+<td>64.5</td>
+<td>76.6</td>
+<td>82.4</td>
+<td>53.4</td>
+<td>90.8</td>
+<td>35.4</td>
+<td>67.2</td>
+</tr>
+<tr>
+<td><strong>AFlow</strong></td>
+<td><strong>73.5</strong></td>
+<td><strong>80.6</strong></td>
+<td><strong>94.7</strong></td>
+<td><strong>83.4</strong></td>
+<td><strong>93.5</strong></td>
+<td><strong>56.2</strong></td>
+<td><strong>80.3</strong></td>
+</tr>
+</tbody>
+</table>
+<p>读这张表时我记下的几点：</p>
+<ul>
+<li>六列都是 AFlow 最高。Self-Refine 的平均 70.7 低于 IO 的 72.8，ADAS 的 67.2 也低于 IO。主表里的自动方法对照，就是这一行比 IO 还低的 ADAS。</li>
+<li>论文写 AFlow 在 MATH 和 MBPP 上相对 ADAS 提高 57%。原始分数是 MATH 56.2 对 35.4、MBPP 83.4 对 53.4，相对差距分别是 <span class="arithmatex">\((56.2-35.4)/35.4\approx 58.8\%\)</span> 和 <span class="arithmatex">\((83.4-53.4)/53.4\approx 56.2\%\)</span>。</li>
+<li>GSM8K 上 93.5 对 CoT-SC 的 92.7，只有 0.8 个点。平均分被 HumanEval、MBPP、MATH、HotpotQA 拉开。</li>
+</ul>
+<h3 id="73-table-2workflow-换一个执行模型还管不管用">7.3 Table 2：workflow 换一个执行模型还管不管用<a class="headerlink" href="#73-table-2workflow-换一个执行模型还管不管用" title="Permanent link">&para;</a></h3>
+<p>Table 2 只做 HumanEval 的测试集，每个格子测 3 次取平均。行是<strong>测试时</strong>的执行模型。Ours 是搜索时用 GPT-4o-mini 当执行器搜出来的 workflow；Ours* 是搜索时用 DeepSeek-V2.5 当执行器搜出来的。优化器仍然是 Claude-3.5-sonnet。</p>
+<table>
+<thead>
+<tr>
+<th>测试时的模型</th>
+<th>IO</th>
+<th>CoT</th>
+<th>CoT-SC</th>
+<th>MedPrompt</th>
+<th>MultiPersona</th>
+<th>Self-Refine</th>
+<th>Ours</th>
+<th>Ours∗</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GPT-4o-mini</td>
+<td>87.0</td>
+<td>88.6</td>
+<td>91.6</td>
+<td>91.6</td>
+<td>89.3</td>
+<td>87.8</td>
+<td><strong>94.7</strong></td>
+<td>90.8</td>
+</tr>
+<tr>
+<td>DeepSeek-V2.5</td>
+<td>88.6</td>
+<td>89.3</td>
+<td>88.6</td>
+<td>88.6</td>
+<td>89.3</td>
+<td>90.0</td>
+<td>93.9</td>
+<td><strong>94.7</strong></td>
+</tr>
+<tr>
+<td>GPT-4o</td>
+<td>93.9</td>
+<td>93.1</td>
+<td>94.7</td>
+<td>93.9</td>
+<td>94.7</td>
+<td>91.6</td>
+<td><strong>96.2</strong></td>
+<td>95.4</td>
+</tr>
+<tr>
+<td>Claude-3.5-sonnet</td>
+<td>90.8</td>
+<td>92.4</td>
+<td>93.9</td>
+<td>91.6</td>
+<td>90.8</td>
+<td>89.3</td>
+<td><strong>95.4</strong></td>
+<td>94.7</td>
+</tr>
+</tbody>
+</table>
+<p>迁移之后，多数格子仍高于该行的手工基线。同一模型自己搜、自己跑更好：GPT-4o-mini 上 Ours 94.7 高于 Ours* 90.8；DeepSeek-V2.5 上 Ours* 94.7 高于 Ours 93.9。GPT-4o 这一行，Ours 96.2，IO 是 93.9，CoT-SC 是 94.7。</p>
+<p>论文的结论是：搜出来的 workflow 可以换模型用，但不同模型要各自的 workflow 才到自己的最好成绩。</p>
+<h3 id="74-图-4测试集上的性能和美元成本">7.4 图 4：测试集上的性能和美元成本<a class="headerlink" href="#74-图-4测试集上的性能和美元成本" title="Permanent link">&para;</a></h3>
+<p><img alt="图4：HumanEval 测试集的性能–成本" src="../assets/fig4-pareto.png" /></p>
+<p><em>（原论文 Figure 4）横轴是划出的 HumanEval 测试集的总花费，对数坐标。颜色是测试时的执行模型，点的形状是方法。虚线是 Pareto 前沿，点线是 GPT-4o IO 的性能。精确数字在附录 D。</em></p>
+<p>附录 D 里和摘要那句 4.55% 直接对应的几行（分数是 0 到 1 的 pass@1，成本是美元）：</p>
+<table>
+<thead>
+<tr>
+<th>测试时的模型</th>
+<th>方法</th>
+<th>分数</th>
+<th>成本（$）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>deepseek</td>
+<td>AFlow（搜索执行器 gpt-4o-mini）</td>
+<td>0.9390</td>
+<td>0.0291</td>
+</tr>
+<tr>
+<td>gpt-4o</td>
+<td>IO</td>
+<td>0.9389</td>
+<td>0.6371</td>
+</tr>
+<tr>
+<td>deepseek</td>
+<td>AFlow（搜索执行器 deepseek）</td>
+<td>0.9466</td>
+<td>0.0377</td>
+</tr>
+<tr>
+<td>gpt-4o-mini</td>
+<td>AFlow（搜索执行器 gpt-4o-mini）</td>
+<td>0.9470</td>
+<td>0.0513</td>
+</tr>
+</tbody>
+</table>
+<p>论文写：DeepSeek 执行「用 GPT-4o-mini 搜出」的 workflow，与 GPT-4o IO 成绩相当，成本是后者的 4.55%。DeepSeek 执行「用 DeepSeek 搜出」的 workflow、以及 GPT-4o-mini 执行「用 GPT-4o-mini 搜出」的 workflow，成绩高于 GPT-4o IO，成本分别是后者的 5.92% 和 8.05%。图注写明，成本是执行划出的测试集的总花费。搜索时优化器、执行器、验证集上反复跑的那些钱不在这个数里。</p>
+<hr />
+<h2 id="8-消融没有算子也能搜">8. 消融：没有算子也能搜<a class="headerlink" href="#8-消融没有算子也能搜" title="Permanent link">&para;</a></h2>
+<p><img alt="图5：GSM8K 上有无算子的曲线，以及最优 workflow 代码" src="../assets/fig5-gsm8k-ablation.png" /></p>
+<p><em>（原论文 Figure 5）(A) 有算子 / 无算子在 GSM8K 验证集和测试集上的最好成绩曲线。(B) 有算子时搜到的 GSM8K workflow。论文选 GSM8K 做这张图，是因为题量更大，同样的百分点对应更多做对的题，曲线不容易被小题库的抖动带偏。</em></p>
+<p>正文给出的数字：去掉全部预定义算子之后，GSM8K 仍有 <strong>93.1%</strong>，高于手工设计。有算子时收敛更快，最终也更好；主表里带算子的 GSM8K 是 93.5。无算子的那次搜索自己长出了类似 ensemble 的结构：三套不同的解题 prompt 各生成一份，再用一段比较 prompt 选出最终数字（附录 B）。</p>
+<p>图 5(B) 的代码，按论文排版转写如下：</p>
+<div class="highlight"><pre><span></span><code><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="fm">__call__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">problem</span><span class="p">:</span> <span class="nb">str</span><span class="p">):</span>
+    <span class="n">solutions</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">5</span><span class="p">):</span>  <span class="c1"># Generate 5 solutions</span>
+        <span class="n">solution</span> <span class="o">=</span> <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">custom</span><span class="p">(</span>
+            <span class="nb">input</span><span class="o">=</span><span class="n">problem</span><span class="p">,</span> <span class="n">instruction</span><span class="o">=</span><span class="n">MATH_SOLVE_PROMPT</span>
+        <span class="p">)</span>
+        <span class="n">solutions</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">solution</span><span class="p">[</span><span class="s2">"response"</span><span class="p">])</span>
+    <span class="n">final_solution</span> <span class="o">=</span> <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">sc_ensemble</span><span class="p">(</span>
+        <span class="n">solutions</span><span class="o">=</span><span class="n">solutions</span><span class="p">,</span> <span class="n">problem</span><span class="o">=</span><span class="n">problem</span>
+    <span class="p">)</span>
+    <span class="n">verification</span> <span class="o">=</span> <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">programmer</span><span class="p">(</span>
+        <span class="n">problem</span><span class="o">=</span><span class="n">problem</span><span class="p">,</span>
+        <span class="n">analysis</span><span class="o">=</span><span class="n">final_solution</span><span class="p">[</span><span class="s2">"response"</span><span class="p">],</span>
+    <span class="p">)</span>
+    <span class="k">if</span> <span class="n">verification</span><span class="p">[</span><span class="s2">"output"</span><span class="p">]:</span>
+        <span class="k">return</span> <span class="n">verification</span><span class="p">[</span><span class="s2">"output"</span><span class="p">],</span> <span class="bp">self</span><span class="o">.</span><span class="n">total_cost</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">final_solution</span><span class="p">[</span><span class="s2">"response"</span><span class="p">],</span> <span class="bp">self</span><span class="o">.</span><span class="n">total_cost</span>
+</code></pre></div>
+<blockquote>
+<p><strong>我的理解</strong>：算子是效率先验，不是能不能搜出来的前提。空白模板加 Custom 已经能长出「多解再选择」。有算子时，同样的结构可以直接调用 ScEnsemble，少走一些弯路。</p>
+</blockquote>
+<hr />
+<h2 id="9-值得记住的点以及局限">9. 值得记住的点，以及局限<a class="headerlink" href="#9-值得记住的点以及局限" title="Permanent link">&para;</a></h2>
+<p>搜得动，主要靠两件事叠在一起：代码能写出条件和循环；树把每次修改的成败留在父节点上，扩展时连同错题日志一起交给优化器。仓库公开、MIT，实验设置在正文第 5.1 节和附录 A.6 里写得比较全。</p>
+<p>局限也是读的时候就看得到的：</p>
+<ul>
+<li>主实验几乎都是有标准答案的题。开放式任务只在附录 F 给了评价 prompt，没有放进 Table 1。</li>
+<li>人仍要定模板、算子、评价函数和数据划分。自动的是给定这些之后的代码和 prompt。</li>
+<li>验证集和测试集来自同一次随机划分，验证题还专门挑了空白模板上方差高的题。早停和 Selection 用的都是这个验证集。</li>
+<li>主表里的自动方法只有 ADAS，而 ADAS 平均分低于 IO。DSPy、TextGrad、GPTSwarm 没有出现在 Table 1。</li>
+<li>搜出来的是静态 workflow。解题当时不会再改图。附录 E 把这种「预定顺序的一串 LLM 调用」和会在执行中改 workflow 的工作分开了。</li>
+<li>名叫 MCTS，选择规则不是 UCT。式 (3)、附录算法、仓库默认值三处的 <span class="arithmatex">\(\lambda\)</span>、<span class="arithmatex">\(\alpha\)</span> 还不一致，见下一节。</li>
+<li>4.55% 只比较测试集推理成本。20 轮、每轮验证集跑 5 次、优化器还是 Claude-3.5-sonnet，搜索本身不便宜，论文没有把这笔钱加进图 4。</li>
+</ul>
+<hr />
+<h2 id="10-论文-vs-当前仓库">10. 论文 vs 当前仓库<a class="headerlink" href="#10-论文-vs-当前仓库" title="Permanent link">&para;</a></h2>
+<p>对照的是 <a href="https://github.com/FoundationAgents/AFlow">FoundationAgents/AFlow</a> <code>main</code> 上的 <code>run.py</code>、<code>scripts/optimizer.py</code>、<code>scripts/optimizer_utils/data_utils.py</code>、<code>scripts/optimizer_utils/convergence_utils.py</code>。没有跑搜索，也没有逐个打开算子实现。</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>论文</th>
+<th>仓库 <code>main</code></th>
+<th>影响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>正文式 (3)：<span class="arithmatex">\(\alpha=0.4\)</span>，<span class="arithmatex">\(\lambda=0.2\)</span></td>
+<td><code>DataUtils.DEFAULT_ALPHA = 0.2</code>，<code>DEFAULT_LAMBDA = 0.3</code></td>
+<td>默认超参和正文不同</td>
+</tr>
+<tr>
+<td>2</td>
+<td>附录 A.6 伪代码写成 <span class="arithmatex">\(\lambda\leftarrow 0.4\)</span>，<span class="arithmatex">\(\alpha\leftarrow 0.2\)</span></td>
+<td>同第 1 行，另外一套数</td>
+<td>论文内部正文和附录已经对调过一次</td>
+</tr>
+<tr>
+<td>3</td>
+<td>式 (3) 直接用分数 <span class="arithmatex">\(s_i\)</span>。图 6、附录 D 的分数都是 0 到 1 的小数</td>
+<td><code>select_round</code> 里先做 <code>score * 100</code>，再送进 softmax</td>
+<td>同样的 <span class="arithmatex">\(\alpha\)</span>，乘 100 之后分布会尖很多。见下面的数值例子</td>
+</tr>
+<tr>
+<td>4</td>
+<td>选择时包含初始 workflow，以便随时从空白模板再探索</td>
+<td><code>get_top_rounds</code> 只在第 1 轮<strong>已经</strong>进入 top sample 时才保留它，随后 <code>select_round</code> 仍按分数重排</td>
+<td>弱的空白模板不会被强制留在候选里</td>
+</tr>
+<tr>
+<td>5</td>
+<td>附录 <span class="arithmatex">\(k=3\)</span></td>
+<td><code>run.py --sample</code> 默认 4，传给 <code>get_top_rounds</code></td>
+<td>top-k 的宽度默认不一样</td>
+</tr>
+<tr>
+<td>6</td>
+<td>每个新 workflow 在验证集上执行 5 次</td>
+<td><code>Optimizer</code> 形参默认 <code>validation_rounds=5</code>，但 <code>run.py --validation_rounds</code> 默认 <strong>1</strong>，并且会把这个 1 传进去</td>
+<td>按 README / CLI 直接跑，验证只有 1 次</td>
+</tr>
+<tr>
+<td>7</td>
+<td>早停：top-k 平均分连续 5 轮不提升；或附录注释「top-k 保持不变」</td>
+<td><code>check_convergence(top_k=3, z=0, consecutive_rounds=5)</code>。<span class="arithmatex">\(z=0\)</span> 时，条件是 top-k 均值的变化为 0。<code>--check_convergence</code> 默认开启</td>
+<td>规则接近附录的「不变」，和正文的「不提升」用词不同</td>
+</tr>
+<tr>
+<td>8</td>
+<td>算子是第 3.2 节的完整菜单</td>
+<td><code>EXPERIMENT_CONFIGS</code> 按数据集收紧。QA：Custom、AnswerGenerate、ScEnsemble。数学：Custom、ScEnsemble、Programmer。代码：Custom、CustomCodeGenerate、ScEnsemble、Test</td>
+<td>默认搜索看不到 Format、Review、Revise</td>
+</tr>
+<tr>
+<td>9</td>
+<td>优化器输出修改、图和 prompt</td>
+<td><code>GraphOptimize</code> 三个字段就是 <code>modification</code>、<code>graph</code>、<code>prompt</code>，用 XML 解析</td>
+<td>和论文的三个标签一致</td>
+</tr>
+<tr>
+<td>10</td>
+<td>最多 20 轮；Table 1 执行器 GPT-4o-mini；优化器 Claude-3.5-sonnet</td>
+<td><code>--max_rounds</code> 默认 20，<code>--exec_model_name</code> 默认 <code>gpt-4o-mini</code>，<code>--opt_model_name</code> 默认 <code>claude-3-5-sonnet-20241022</code></td>
+<td>这三项和论文对齐</td>
+</tr>
+</tbody>
+</table>
+<p>第 3 行值得单独算一下，否则会把「0.4 和 0.2」看成一次很小的常数改动。下面四个概率是我用式 (3) 算的演示，分数 0.90、0.85、0.80 是虚构的，只用来看数量级。</p>
+<table>
+<thead>
+<tr>
+<th>设定</th>
+<th><span class="arithmatex">\(P(0.90)\)</span></th>
+<th><span class="arithmatex">\(P(0.85)\)</span></th>
+<th><span class="arithmatex">\(P(0.80)\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>正文：<span class="arithmatex">\(\alpha=0.4\)</span>，<span class="arithmatex">\(\lambda=0.2\)</span>，分数用 0 到 1 的小数</td>
+<td>0.339</td>
+<td>0.333</td>
+<td>0.328</td>
+</tr>
+<tr>
+<td>仓库：<span class="arithmatex">\(\alpha=0.2\)</span>，<span class="arithmatex">\(\lambda=0.3\)</span>，分数先乘 100</td>
+<td>0.566</td>
+<td>0.271</td>
+<td>0.163</td>
+</tr>
+</tbody>
+</table>
+<p>正文那组参数代进 0 到 1 的分数时，三项几乎拉不开。仓库乘过 100 之后，高分 workflow 会拿到明显更大的概率。复现论文表格时，要先决定跟随正文式 (3)，还是跟随仓库这套默认值。本笔记前面各节叙述方法时用正文的数值。</p>
+<hr />
+<h2 id="11-和我关心的问题怎么对上">11. 和我关心的问题怎么对上<a class="headerlink" href="#11-和我关心的问题怎么对上" title="Permanent link">&para;</a></h2>
+<p>这篇对得上的是「workflow / 多智能体拓扑能不能被搜出来」这件事，对法有三处：</p>
+<ul>
+<li><strong>拓扑写成代码。</strong> 谁调用谁、失败了走哪条分支，都在 <code>__call__</code> 里，条件循环不用另造一种图语言。</li>
+<li><strong>经验存在树上。</strong> 一次修改是否有用，记在父 workflow 上，下一轮扩展读的是这些修改记录和错题日志。</li>
+<li><strong>算子是可复用的积木，同时保留从空白模板长出来的能力。</strong> 有算子更快；没有算子时，GSM8K 上仍能自己长出 ensemble 式的结构（93.1%）。</li>
+</ul>
+<p>搜索是离线的。优化器在验证集上改代码，结束后交出一段固定的 workflow。这不是在线的 agentic RL：解题的时候策略不再更新。奖励来自 F1、pass@1、solve rate 这种有标准答案的指标。和 uplift、搜索广告、推荐没有直接关系。</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.expand", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.c21346df.min.js"></script>
+      
+        <script src="../../javascripts/mathjax.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>
