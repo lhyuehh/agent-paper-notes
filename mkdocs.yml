@@ -1,5 +1,5 @@
 site_name: Agent 论文与源码学习笔记
-site_description: 多智能体 / Agent 论文与开源仓库的阅读笔记（ARG-Designer、MASkills、CodeR、mini-swe-agent）
+site_description: 多智能体 / Agent 论文与开源仓库的阅读笔记（ARG-Designer、MASkills、CodeR、mini-swe-agent、AFlow）
 theme:
   name: material
   language: zh
@@ -53,3 +53,6 @@ nav:
       - 第六讲 命令行配置体系: mini-swe-agent/mini_swe_agent_study_notes_lecture6.md
       - 第七讲 打包规范与沙箱部署: mini-swe-agent/mini_swe_agent_study_notes_lecture7.md
       - 番外 AGENTS.md 五步逆向讨论法: mini-swe-agent/how_to_derive_agents_md_playbook.md
+  - AFlow:
+      - 概览: aflow/index.md
+      - 论文阅读笔记: aflow/paper-reading.md
